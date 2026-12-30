@@ -771,68 +771,39 @@
       const strokeColor = isSR12 ? "#b35668" : "#4e6951";
       const fillAccent = isSR12 ? "#f3d6dc" : "#c9d7ca";
 
+      const badgeHtml = `
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase shadow-xs ${
+          isSR12 ? "bg-roseSoft-600 text-white" : "bg-sage-600 text-white"
+        }">
+          ${product.brand}
+        </span>
+      `;
+
+      if (product.image) {
+        return `
+          <div class="relative h-36 sm:h-44 rounded-2xl bg-stone-100 flex items-center justify-center overflow-hidden border border-stone-100">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover" />
+            ${badgeHtml}
+          </div>
+        `;
+      }
+
       const icons = {
-        bottle: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <rect x="24" y="8" width="16" height="8" rx="2" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/>
-          <path d="M22 18h20l4 8v26a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V26l4-8z" fill="white" stroke="${strokeColor}" stroke-width="2"/>
-          <rect x="22" y="30" width="20" height="14" rx="2" fill="${fillAccent}" opacity="0.6"/>
-          <circle cx="32" cy="37" r="3" fill="${strokeColor}"/>
-        </svg>`,
-        spray: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <rect x="26" y="10" width="12" height="8" rx="2" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/>
-          <path d="M40 12h6M40 16h5M39 8h4" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round"/>
-          <rect x="22" y="20" width="20" height="36" rx="5" fill="white" stroke="${strokeColor}" stroke-width="2"/>
-          <rect x="26" y="30" width="12" height="16" rx="2" fill="${fillAccent}" opacity="0.6"/>
-        </svg>`,
-        soap: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <rect x="12" y="22" width="40" height="24" rx="8" fill="white" stroke="${strokeColor}" stroke-width="2"/>
-          <rect x="18" y="28" width="28" height="12" rx="4" fill="${fillAccent}" opacity="0.7"/>
-          <circle cx="46" cy="14" r="4" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="1.5"/>
-          <circle cx="52" cy="20" r="2.5" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="1.5"/>
-        </svg>`,
-        jar: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <rect x="18" y="16" width="28" height="8" rx="3" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/>
-          <path d="M16 26h32v22a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V26z" fill="white" stroke="${strokeColor}" stroke-width="2"/>
-          <rect x="22" y="34" width="20" height="10" rx="2" fill="${fillAccent}" opacity="0.6"/>
-        </svg>`,
-        lip: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <rect x="24" y="30" width="16" height="24" rx="2" fill="white" stroke="${strokeColor}" stroke-width="2"/>
-          <path d="M26 30V18l12-6v18" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round"/>
-          <line x1="24" y1="38" x2="40" y2="38" stroke="${strokeColor}" stroke-width="2"/>
-        </svg>`,
-        tube: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <path d="M20 12h24l-4 34H24L20 12z" fill="white" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="24" y="46" width="16" height="8" rx="2" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/>
-          <path d="M25 22h14M26 28h12" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-        </svg>`,
-        device: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <rect x="20" y="8" width="24" height="48" rx="12" fill="white" stroke="${strokeColor}" stroke-width="2"/>
-          <circle cx="32" cy="22" r="8" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/>
-          <circle cx="32" cy="22" r="3" fill="${strokeColor}"/>
-          <circle cx="32" cy="40" r="3" stroke="${strokeColor}" stroke-width="2"/>
-        </svg>`,
-        roll: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="18" r="8" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/>
-          <rect x="22" y="24" width="20" height="30" rx="6" fill="white" stroke="${strokeColor}" stroke-width="2"/>
-          <rect x="26" y="34" width="12" height="12" rx="2" fill="${fillAccent}" opacity="0.6"/>
-        </svg>`,
-        pack: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
-          <rect x="16" y="14" width="32" height="40" rx="4" fill="white" stroke="${strokeColor}" stroke-width="2"/>
-          <path d="M16 24h32" stroke="${strokeColor}" stroke-width="2"/>
-          <circle cx="32" cy="39" r="7" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="1.5"/>
-        </svg>`
+        bottle: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><rect x="24" y="8" width="16" height="8" rx="2" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/><path d="M22 18h20l4 8v26a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V26l4-8z" fill="white" stroke="${strokeColor}" stroke-width="2"/><rect x="22" y="30" width="20" height="14" rx="2" fill="${fillAccent}" opacity="0.6"/><circle cx="32" cy="37" r="3" fill="${strokeColor}"/></svg>`,
+        spray: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><rect x="26" y="10" width="12" height="8" rx="2" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/><path d="M40 12h6M40 16h5M39 8h4" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round"/><rect x="22" y="20" width="20" height="36" rx="5" fill="white" stroke="${strokeColor}" stroke-width="2"/><rect x="26" y="30" width="12" height="16" rx="2" fill="${fillAccent}" opacity="0.6"/></svg>`,
+        soap: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="24" rx="8" fill="white" stroke="${strokeColor}" stroke-width="2"/><rect x="18" y="28" width="28" height="12" rx="4" fill="${fillAccent}" opacity="0.7"/><circle cx="46" cy="14" r="4" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="1.5"/><circle cx="52" cy="20" r="2.5" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="1.5"/></svg>`,
+        jar: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><rect x="18" y="16" width="28" height="8" rx="3" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/><path d="M16 26h32v22a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V26z" fill="white" stroke="${strokeColor}" stroke-width="2"/><rect x="22" y="34" width="20" height="10" rx="2" fill="${fillAccent}" opacity="0.6"/></svg>`,
+        lip: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><rect x="24" y="30" width="16" height="24" rx="2" fill="white" stroke="${strokeColor}" stroke-width="2"/><path d="M26 30V18l12-6v18" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round"/><line x1="24" y1="38" x2="40" y2="38" stroke="${strokeColor}" stroke-width="2"/></svg>`,
+        tube: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M20 12h24l-4 34H24L20 12z" fill="white" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="46" width="16" height="8" rx="2" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/><path d="M25 22h14M26 28h12" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" opacity="0.6"/></svg>`,
+        device: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><rect x="20" y="8" width="24" height="48" rx="12" fill="white" stroke="${strokeColor}" stroke-width="2"/><circle cx="32" cy="22" r="8" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/><circle cx="32" cy="22" r="3" fill="${strokeColor}"/><circle cx="32" cy="40" r="3" stroke="${strokeColor}" stroke-width="2"/></svg>`,
+        roll: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="18" r="8" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="2"/><rect x="22" y="24" width="20" height="30" rx="6" fill="white" stroke="${strokeColor}" stroke-width="2"/><rect x="26" y="34" width="12" height="12" rx="2" fill="${fillAccent}" opacity="0.6"/></svg>`,
+        pack: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><rect x="16" y="14" width="32" height="40" rx="4" fill="white" stroke="${strokeColor}" stroke-width="2"/><path d="M16 24h32" stroke="${strokeColor}" stroke-width="2"/><circle cx="32" cy="39" r="7" fill="${fillAccent}" stroke="${strokeColor}" stroke-width="1.5"/></svg>`
       };
 
       return `
         <div class="relative h-36 sm:h-44 rounded-2xl bg-gradient-to-br ${bgClass} flex items-center justify-center overflow-hidden border border-stone-100">
           ${icons[product.iconType] || icons.bottle}
-          <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase shadow-xs ${
-            isSR12
-              ? "bg-roseSoft-600 text-white"
-              : "bg-sage-600 text-white"
-          }">
-            ${product.brand}
-          </span>
+          ${badgeHtml}
         </div>
       `;
     }
