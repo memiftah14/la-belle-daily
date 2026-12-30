@@ -159,7 +159,7 @@
   <script>
     const STORE_CONFIG = {
       name: "La Belle Daily",
-      whatsapp: "628568986495", // Ganti dengan nomor WA Anda (format 628..., tanpa + atau spasi)
+      whatsapp: "6281234567890", // Ganti dengan nomor WA Anda (format 628..., tanpa + atau spasi)
     };
 
     const PRODUCTS = [
@@ -370,4 +370,56 @@
       const item = cart.find((c) => c.id === id);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <=
+      if (item.qty <= 0) cart = cart.filter((c) => c.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+
+      const list = document.getElementById("cartItems");
+      if (!cart.length) {
+        list.innerHTML = `<p class="py-10 text-center text-sm text-stone-400">Keranjang masih kosong.</p>`;
+        document.getElementById("cartSubtotal").textContent = formatRupiah(0);
+        document.getElementById("checkoutWaBtn").href = document.getElementById("headerWaBtn").href;
+        return;
+      }
+
+      let subtotal = 0;
+      const lines = [];
+      list.innerHTML = cart.map((c) => {
+        const p = PRODUCTS.find((item) => item.id === c.id);
+        if (!p) return "";
+        const lineTotal = p.price * c.qty;
+        subtotal += lineTotal;
+        lines.push(`- ${p.name} (${p.brand}) x${c.qty} = ${formatRupiah(lineTotal)}`);
+        return `
+          <div class="flex items-center justify-between rounded-xl border border-stone-200 p-3 text-sm">
+            <div>
+              <p class="font-semibold text-stone-900">${p.name}</p>
+              <p class="text-xs text-stone-500">${formatRupiah(p.price)} × ${c.qty}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="changeQty('${p.id}', -1)" class="h-7 w-7 rounded-lg bg-stone-100 font-bold">-</button>
+              <button type="button" onclick="changeQty('${p.id}', 1)" class="h-7 w-7 rounded-lg bg-stone-100 font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartSubtotal").textContent = formatRupiah(subtotal);
+      const text = encodeURIComponent(
+        `Halo ${STORE_CONFIG.name}, saya mau pesan:\n${lines.join("\n")}\nSubtotal: ${formatRupiah(subtotal)}`
+      );
+      document.getElementById("checkoutWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${text}`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    updateHeaderWa();
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
