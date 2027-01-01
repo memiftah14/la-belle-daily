@@ -388,7 +388,7 @@
           <div>
             <label for="shipping-region" class="block text-xs font-medium text-stone-600 mb-1">Wilayah Tujuan</label>
             <select id="shipping-region" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-roseSoft-200 focus:border-roseSoft-500">
-              <option value="12000" data-label="Jabodetabek">Jabodetabek — Rp 12.000</option>
+              <option value="12000" data-label="Jabodetabek">Jabodetabek — Rp 10.000</option>
               <option value="18000" data-label="Pulau Jawa">Pulau Jawa — Rp 18.000</option>
               <option value="30000" data-label="Luar Pulau Jawa">Luar Pulau Jawa — Rp 30.000</option>
             </select>
@@ -665,14 +665,15 @@
         image: "images/dnasalmon.jpeg"
       },
       {
-        id: "sr12-lulur",
+        id: "sr12-stevia",
         brand: "SR12",
-        category: "Body Care",
-        name: "Lulur Rempah Bengkoang",
-        benefit: "Mengangkat sel kulit mati, menghaluskan, dan membantu mencerahkan kulit tubuh.",
-        price: 50000,
+        category: "Herbal & Suplemen",
+        name: "Stevia12 5ml",
+        benefit: "Pemanis alami pengganti gula pasir, Rendah Kalori dan rendah gula, Membantu kontrol gula darah, Rasa manis tanpa rasa pahit.",
+        price: 37000,
         badgeColor: "rose",
-        iconType: "jar"
+        iconType: "jar",
+        Image: "images/Stevia.jpeg"
       },
       {
         id: "sr12-gomilkucokelat",
@@ -685,57 +686,29 @@
         iconType: "pack",
         image:"images/milkkucok.jpeg"
       },
+      {
+        id: "sr12-gomilkustrawberry",
+        brand: "SR12",
+        category: "Herbal & Suplemen",
+        name: "GoMilku Susu Kambing Etawa - Rasa Strawberry 200gr",
+        benefit: "Tinggi kalsium & nutrisi dengan ekstrak daun kelor dan ikan gabus.",
+        price: 50200,
+        badgeColor: "rose",
+        iconType: "pack",
+        image:"images/milkkustraw.jpg"
+      },
+       {
+        id: "sr12-madu",
+        brand: "SR12",
+        category: "Herbal & Suplemen",
+        name: "Madu Hutan Baduy 140g",
+        benefit: "Mencegah Anemia, Menjaga imun tubuh, Mengurangi kadar asam urat.",
+        price: 60000,
+        badgeColor: "rose",
+        iconType: "pack",
+        image:"images/madu.jpeg"
+      },
       // === NU SKIN ===
-      {
-        id: "nuskin-ap24",
-        brand: "Nu Skin",
-        category: "Perawatan Gigi",
-        name: "AP 24 Whitening Fluoride Toothpaste",
-        benefit: "Pasta gigi pencerah yang membersihkan plak tanpa merusak enamel gigi.",
-        price: 115000,
-        badgeColor: "sage",
-        iconType: "tube"
-      },
-      {
-        id: "nuskin-lumispa",
-        brand: "Nu Skin",
-        category: "Skincare",
-        name: "ageLOC LumiSpa iO",
-        benefit: "Perangkat pembersih wajah pintar dengan teknologi mikropulse untuk kulit halus.",
-        price: 3250000,
-        badgeColor: "sage",
-        iconType: "device"
-      },
-      {
-        id: "nuskin-lufra",
-        brand: "Nu Skin",
-        category: "Body Care",
-        name: "Liquid Body Lufra",
-        benefit: "Sabun scrub tubuh dengan bubuk kulit kenari halus agar kulit terasa lembut.",
-        price: 225000,
-        badgeColor: "sage",
-        iconType: "bottle"
-      },
-      {
-        id: "nuskin-napca",
-        brand: "Nu Skin",
-        category: "Skincare",
-        name: "NaPCA Moisture Mist",
-        benefit: "Semprotan penyegar wajah & rambut yang mengunci kelembapan seketika.",
-        price: 195000,
-        badgeColor: "sage",
-        iconType: "spray"
-      },
-      {
-        id: "nuskin-peel",
-        brand: "Nu Skin",
-        category: "Skincare",
-        name: "Polishing Peel Skin Refinisher",
-        benefit: "Eksfoliasi lembut setara mikrodermabrasi untuk membantu meratakan tekstur kulit.",
-        price: 385000,
-        badgeColor: "sage",
-        iconType: "tube"
-      },
       {
         id: "nuskin-scion",
         brand: "Nu Skin",
@@ -747,16 +720,6 @@
         iconType: "roll",
         image: "images/scion.jpg"
       },
-      {
-        id: "nuskin-mud",
-        brand: "Nu Skin",
-        category: "Skincare",
-        name: "Epoch Glacial Marine Mud",
-        benefit: "Masker lumpur mineral alami untuk menarik kotoran, minyak berlebih, dan racun.",
-        price: 345000,
-        badgeColor: "sage",
-        iconType: "tube"
-      }
     ];
 
     const CATEGORIES = [
@@ -764,7 +727,6 @@
       "Skincare",
       "Body Care",
       "Herbal & Suplemen",
-      "Perawatan Gigi",
       "Makeup & Lip"
     ];
 
