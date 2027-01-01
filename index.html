@@ -121,7 +121,7 @@
             Beauty &amp; Care Official
           </h1>
           <p id="header-store-subtitle" class="text-[11px] sm:text-xs text-sage-600 font-medium tracking-wide">
-            Reseller Resmi berbagai macam skincare dan Healthcare
+            Reseller Resmi Skincare dan Healthcare &amp; Nu Skin
           </p>
         </div>
       </a>
@@ -272,7 +272,7 @@
         <p class="text-sm text-stone-500 mt-1">Pilih brand atau kategori sesuai kebutuhan perawatan Anda</p>
       </div>
       <div id="product-count-text" class="text-xs sm:text-sm font-medium text-stone-500 bg-stone-100 px-3 py-1.5 rounded-full self-start md:self-auto">
-        Menampilkan 12 produk
+        Menampilkan 14 produk
       </div>
     </div>
 
@@ -323,10 +323,10 @@
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <div>
           <p id="footer-store-name" class="font-serif font-bold text-stone-800">Beauty &amp; Care Official</p>
-          <p class="text-xs text-stone-500 mt-0.5">Reseller Independen Berbagai Macam Skincare &amp; Healthcare • Aman, Amanah, Bergaransi Original</p>
+          <p class="text-xs text-stone-500 mt-0.5">Reseller Independen Berbagai Macam Skincare &amp; • Aman, Amanah, Bergaransi Original</p>
         </div>
         <div class="text-xs text-stone-400">
-          &copy; <span id="current-year">2027</span> Beauty &amp; Care Official. Seluruh hak cipta dilindungi.
+          &copy; <span id="current-year">2026</span> Beauty &amp; Care Official. Seluruh hak cipta dilindungi.
         </div>
       </div>
       <!-- Disclaimer Reseller -->
@@ -388,7 +388,7 @@
           <div>
             <label for="shipping-region" class="block text-xs font-medium text-stone-600 mb-1">Wilayah Tujuan</label>
             <select id="shipping-region" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-roseSoft-200 focus:border-roseSoft-500">
-              <option value="12000" data-label="Jabodetabek">Jabodetabek — Rp 12.000</option>
+              <option value="12000" data-label="Jabodetabek">Jabodetabek — Rp 10000</option>
               <option value="18000" data-label="Pulau Jawa">Pulau Jawa — Rp 18.000</option>
               <option value="30000" data-label="Luar Pulau Jawa">Luar Pulau Jawa — Rp 30.000</option>
             </select>
@@ -562,10 +562,17 @@
   <!-- JAVASCRIPT LOGIC & CONFIGURATION                          -->
   <!-- ========================================================= -->
   <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI TOKO (MUDAH DIUBAH OLEH PEMILIK / ADMIN)
+     * Ganti nilai di bawah ini dengan nama toko, nomor WhatsApp (format 628...),
+     * dan nomor rekening Anda sendiri.
+     * =========================================================================
+     */
     const STORE_CONFIG = {
       storeName: "Beauty & Care Official",
       storeSubtitle: "Reseller Resmi berbagai macam skincare dan Healthcare",
-      whatsappNumber: "628568986495",
+      whatsappNumber: "628568986495", // Gunakan awalan 62 tanpa tanda + atau spasi
       bankAccounts: [
         {
           bank: "BCA",
@@ -575,7 +582,11 @@
       ]
     };
 
+    /**
+     * KATALOG PRODUK SR12 & NU SKIN
+     */
     const PRODUCTS = [
+      // === SR12 ===
       {
         id: "sr12-habbat",
         brand: "SR12",
@@ -673,7 +684,7 @@
         price: 50200,
         badgeColor: "rose",
         iconType: "pack",
-        image: "images/milkkucok.jpeg"
+        image:"images/milkkucok.jpeg"
       },
       {
         id: "sr12-gomilkustrawberry",
@@ -684,9 +695,9 @@
         price: 50200,
         badgeColor: "rose",
         iconType: "pack",
-        image: "images/milkkustraw.jpg"
+        image:"images/milkkustraw.jpg"
       },
-      {
+       {
         id: "sr12-madu",
         brand: "SR12",
         category: "Herbal & Suplemen",
@@ -695,8 +706,9 @@
         price: 60000,
         badgeColor: "rose",
         iconType: "pack",
-        image: "images/madu.jpeg"
+        image:"images/madu.jpeg"
       },
+      // === NU SKIN ===
       {
         id: "nuskin-scion",
         brand: "Nu Skin",
@@ -718,21 +730,24 @@
       "Makeup & Lip"
     ];
 
+    // Application State
     let state = {
       selectedBrand: "Semua",
       selectedCategory: "Semua Kategori",
       searchQuery: "",
-      cart: [],
+      cart: [], // { productId, qty }
       shippingCost: 12000,
       shippingRegion: "Jabodetabek",
       shippingService: "Reguler",
       lastOrder: null
     };
 
+    // Format Rupiah helper
     function formatRupiah(amount) {
       return "Rp " + Number(amount).toLocaleString("id-ID");
     }
 
+    // Minimalist SVG Illustrations for Product Cards
     function getProductVisualSVG(product) {
       const isSR12 = product.brand === "SR12";
       const bgClass = isSR12
@@ -778,6 +793,7 @@
       `;
     }
 
+    // Show non-blocking Toast notification
     function showToast(message) {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
@@ -791,6 +807,7 @@
       }, 2200);
     }
 
+    // Initialize Store Config in UI
     function initStoreConfig() {
       document.getElementById("header-store-name").textContent = STORE_CONFIG.storeName;
       document.getElementById("header-store-subtitle").textContent = STORE_CONFIG.storeSubtitle;
@@ -801,8 +818,9 @@
       const waGreeting = encodeURIComponent(`Halo admin ${STORE_CONFIG.storeName}, saya ingin tanya stok dan pesan produk SR12 / Nu Skin.`);
       document.getElementById("header-wa-link").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${waGreeting}`;
 
+      // Render bank accounts inside checkout
       const bankList = document.getElementById("bank-accounts-list");
-      bankList.innerHTML = STORE_CONFIG.bankAccounts.map(acc => `
+      bankList.innerHTML = STORE_CONFIG.bankAccounts.map((acc, i) => `
         <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-stone-200">
           <div>
             <p class="text-xs font-bold text-stone-800">${acc.bank} • <span class="font-mono text-stone-700">${acc.accountNumber}</span></p>
@@ -819,6 +837,7 @@
       `).join("");
     }
 
+    // Copy to clipboard using execCommand for iframe compatibility
     function copyText(text, label) {
       const textarea = document.createElement("textarea");
       textarea.value = text;
@@ -835,6 +854,7 @@
       document.body.removeChild(textarea);
     }
 
+    // Render Category Pills
     function renderCategoryPills() {
       const container = document.getElementById("category-pills-container");
       container.innerHTML = CATEGORIES.map(cat => {
@@ -883,6 +903,7 @@
       renderProducts();
     }
 
+    // Filter & Render Products
     function renderProducts() {
       const grid = document.getElementById("products-grid");
       const empty = document.getElementById("empty-state");
@@ -934,6 +955,9 @@
       `).join("");
     }
 
+    // =========================================================
+    // CART LOGIC
+    // =========================================================
     function addToCart(productId) {
       const existing = state.cart.find(item => item.productId === productId);
       if (existing) {
@@ -1029,6 +1053,7 @@
       document.getElementById("summary-total").textContent = formatRupiah(total);
     }
 
+    // Drawer Controls
     function openCartDrawer() {
       document.getElementById("cart-drawer-overlay").classList.remove("hidden");
       document.body.style.overflow = "hidden";
@@ -1121,6 +1146,7 @@
         total
       };
 
+      // Render Invoice UI
       const invoiceBox = document.getElementById("invoice-details");
       invoiceBox.innerHTML = `
         <div class="flex justify-between items-center pb-2 border-b border-stone-200">
@@ -1155,6 +1181,7 @@
         </div>
       `;
 
+      // Build WhatsApp pre-filled message
       const itemLines = items.map(i => `• ${i.qty}x ${i.name} (${i.brand}) = ${formatRupiah(i.lineTotal)}`).join("\n");
       const waMessage = [
         `Halo admin *${STORE_CONFIG.storeName}*, saya ingin konfirmasi pesanan:`,
@@ -1191,16 +1218,19 @@
       showToast("Terima kasih! Keranjang telah direset.");
     }
 
+    // Event Listeners
     document.addEventListener("DOMContentLoaded", () => {
       initStoreConfig();
       renderCategoryPills();
       renderProducts();
       updateCartUI();
 
+      // Brand Tabs
       document.querySelectorAll(".brand-tab").forEach(btn => {
         btn.addEventListener("click", () => setBrandFilter(btn.dataset.brand));
       });
 
+      // Live Search Sync (Desktop & Mobile)
       const searchDesktop = document.getElementById("search-input-desktop");
       const searchMobile = document.getElementById("search-input-mobile");
       searchDesktop.addEventListener("input", e => {
@@ -1214,12 +1244,14 @@
         renderProducts();
       });
 
+      // Drawer Buttons
       document.getElementById("open-cart-btn").addEventListener("click", openCartDrawer);
       document.getElementById("close-cart-btn").addEventListener("click", closeCartDrawer);
       document.getElementById("cart-drawer-overlay").addEventListener("click", e => {
         if (e.target.id === "cart-drawer-overlay") closeCartDrawer();
       });
 
+      // Shipping Estimator Changes
       document.getElementById("shipping-region").addEventListener("change", e => {
         state.shippingCost = Number(e.target.value);
         state.shippingRegion = e.target.options[e.target.selectedIndex].dataset.label;
@@ -1229,6 +1261,7 @@
         state.shippingService = e.target.value;
       });
 
+      // Payment Method Toggle
       document.querySelectorAll('input[name="payment-method"]').forEach(radio => {
         radio.addEventListener("change", e => {
           const isQris = e.target.value === "QRIS";
@@ -1237,6 +1270,7 @@
         });
       });
 
+      // Checkout Submit
       document.getElementById("checkout-form").addEventListener("submit", handleCheckoutSubmit);
     });
   </script>
